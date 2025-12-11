@@ -1,0 +1,3151 @@
+src
+components
+customer
+aggreement.tsx
+import { useState } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { Button } from '../ui/button';
+import { ArrowLeft, FileText, CheckCircle2, Download } from 'lucide-react';
+import { Badge } from '../ui/badge';
+import { Checkbox } from '../ui/checkbox';
+import { Alert, AlertDescription } from '../ui/alert';
+
+interface AgreementsProps {
+  onBack: () => void;
+}
+
+export function Agreements({ onBack }: AgreementsProps) {
+  const [agreed, setAgreed] = useState(false);
+  const [signed, setSigned] = useState(false);
+
+  const agreementDetails = {
+    systemCapacity: '5 kW',
+    feedInTariff: 'Rs 22.00 per kWh',
+    contractPeriod: '20 years',
+    startDate: 'Jan 1, 2026',
+    endDate: 'Dec 31, 2045',
+    maxExport: '4 kW',
+    conditions: [
+      'System must be maintained in good working condition',
+      'Regular inspections by CEB are required',
+      'Net metering will be applied on monthly basis',
+      'Customer is responsible for system insurance',
+      'Any system modifications require prior CEB approval',
+    ],
+  };
+
+  const handleSign = () => {
+    setSigned(true);
+  };
+
+  if (signed) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <Button variant="ghost" onClick={onBack} className="mb-4">
+          <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
+        </Button>
+
+        <Card>
+          <CardContent className="pt-6 text-center py-12">
+            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <CheckCircle2 className="w-8 h-8 text-green-600" />
+            </div>
+            <h3 className="text-2xl mb-2">Agreement Signed Successfully!</h3>
+            <p className="text-muted-foreground mb-6">
+              Your solar installation agreement has been submitted to CEB for final processing.
+            </p>
+            <Alert className="mb-6">
+              <AlertDescription>
+                You will receive a confirmation email with the signed agreement. The installation process is now complete!
+              </AlertDescription>
+            </Alert>
+            <div className="flex gap-4 justify-center">
+              <Button onClick={onBack}>Back to Dashboard</Button>
+              <Button variant="outline">
+                <Download className="w-4 h-4 mr-2" />
+                Download Agreement
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Button variant="ghost" onClick={onBack} className="mb-4">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
+      </Button>
+
+      <div className="mb-6">
+        <h2 className="text-2xl mb-2">Solar Installation Agreement</h2>
+        <p className="text-muted-foreground">
+          Review and sign your agreement with CEB
+        </p>
+      </div>
+
+      <Card className="mb-6">
+        <CardHeader>
+          <div className="flex justify-between items-start">
+            <div>
+              <CardTitle>Net Metering Agreement</CardTitle>
+              <CardDescription>Ceylon Electricity Board (CEB)</CardDescription>
+            </div>
+            <Badge variant="outline" className="bg-blue-50 text-blue-700">
+              Pending Signature
+            </Badge>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <Alert>
+            <FileText className="h-4 w-4" />
+            <AlertDescription>
+              Please review all terms carefully before signing. Once signed, this agreement will be valid for the entire contract period.
+            </AlertDescription>
+          </Alert>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg">
+            <div>
+              <p className="text-sm text-muted-foreground">System Capacity</p>
+              <p className="text-lg">{agreementDetails.systemCapacity}</p>
+            </div>
+            <div>
+              <p className="text-sm text-muted-foreground">Feed-in Tariff</p>
+              <p className="text-lg">{agreementDetails.feedInTariff}</p>
+            </div>
+            <div>
+              <p className="text-sm text-muted-foreground">Contract Period</p>
+              <p className="text-lg">{agreementDetails.contractPeriod}</p>
+            </div>
+            <div>
+              <p className="text-sm text-muted-foreground">Maximum Export</p>
+              <p className="text-lg">{agreementDetails.maxExport}</p>
+            </div>
+            <div>
+              <p className="text-sm text-muted-foreground">Start Date</p>
+              <p className="text-lg">{agreementDetails.startDate}</p>
+            </div>
+            <div>
+              <p className="text-sm text-muted-foreground">End Date</p>
+              <p className="text-lg">{agreementDetails.endDate}</p>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="mb-3">Terms and Conditions</h4>
+            <div className="space-y-2 pl-4">
+              {agreementDetails.conditions.map((condition, index) => (
+                <div key={index} className="flex gap-2">
+                  <span className="text-muted-foreground">{index + 1}.</span>
+                  <span className="text-sm">{condition}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="border-t pt-6">
+            <h4 className="mb-3">Payment Terms</h4>
+            <div className="space-y-2 text-sm">
+              <p>
+                • Monthly billing will be calculated based on net energy consumption (imported - exported)
+              </p>
+              <p>
+                • Excess generation will be credited at the feed-in tariff rate
+              </p>
+              <p>
+                • Bills will be generated on the same date as your regular electricity bill
+              </p>
+            </div>
+          </div>
+
+          <div className="border-t pt-6">
+            <h4 className="mb-3">Inspection Schedule</h4>
+            <div className="space-y-2 text-sm">
+              <p>
+                • Initial inspection: Completed ✓
+              </p>
+              <p>
+                • Annual inspections: Required to maintain agreement validity
+              </p>
+              <p>
+                • Random inspections: May be conducted by CEB with 48 hours notice
+              </p>
+            </div>
+          </div>
+
+          <div className="border-t pt-6 space-y-4">
+            <div className="flex items-start space-x-3">
+              <Checkbox 
+                id="terms" 
+                checked={agreed}
+                onCheckedChange={(checked) => setAgreed(checked as boolean)}
+              />
+              <label
+                htmlFor="terms"
+                className="text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+              >
+                I have read and agree to all the terms and conditions mentioned above. I understand that this is a legally binding agreement between myself and the Ceylon Electricity Board for a period of {agreementDetails.contractPeriod}.
+              </label>
+            </div>
+
+            <div className="flex gap-4">
+              <Button 
+                onClick={handleSign}
+                disabled={!agreed}
+                className="flex-1"
+                size="lg"
+              >
+                Sign Agreement
+              </Button>
+              <Button variant="outline" size="lg">
+                <Download className="w-4 h-4 mr-2" />
+                Download PDF
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+applicationForm.tsx
+import { useState } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
+import { Label } from '../ui/label';
+import { Textarea } from '../ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
+import { ArrowLeft, Upload, Info, CheckCircle2 } from 'lucide-react';
+import { CustomerView } from '../CustomerDashboard';
+import { Progress } from '../ui/progress';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
+import { Alert, AlertDescription } from '../ui/alert';
+
+interface ApplicationFormProps {
+  onBack: () => void;
+  onNavigate: (view: CustomerView) => void;
+}
+
+export function ApplicationForm({ onBack, onNavigate }: ApplicationFormProps) {
+  const [step, setStep] = useState(1);
+  const totalSteps = 4;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (step < totalSteps) {
+      setStep(step + 1);
+    } else {
+      // Submit application
+      onNavigate('status');
+    }
+  };
+
+  const progress = (step / totalSteps) * 100;
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Button variant="ghost" onClick={onBack} className="mb-4">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
+      </Button>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Solar Installation Application</CardTitle>
+          <CardDescription>
+            Step {step} of {totalSteps} - Please fill in all required information
+          </CardDescription>
+          <Progress value={progress} className="mt-4" />
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            {step === 1 && <PersonalInformation />}
+            {step === 2 && <PropertyInformation />}
+            {step === 3 && <TechnicalInformation />}
+            {step === 4 && <DocumentUpload />}
+
+            <div className="flex justify-between pt-6">
+              {step > 1 && (
+                <Button type="button" variant="outline" onClick={() => setStep(step - 1)}>
+                  Previous
+                </Button>
+              )}
+              <Button type="submit" className="ml-auto">
+                {step === totalSteps ? 'Submit Application' : 'Next'}
+              </Button>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+function PersonalInformation() {
+  return (
+    <div className="space-y-4">
+      <h3 className="text-lg">Personal Information</h3>
+      
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-2">
+          <Label htmlFor="fullName">Full Name *</Label>
+          <Input id="fullName" placeholder="John Doe" required />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="nic">
+            NIC Number *
+            <InfoTooltip text="Your National Identity Card number (e.g., 199012345678)" />
+          </Label>
+          <Input id="nic" placeholder="199012345678" required />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="phone">Phone Number *</Label>
+          <Input id="phone" type="tel" placeholder="+94 71 234 5678" required />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="email">Email Address *</Label>
+          <Input id="email" type="email" placeholder="john@example.com" required />
+        </div>
+
+        <div className="space-y-2 md:col-span-2">
+          <Label htmlFor="address">Residential Address *</Label>
+          <Textarea id="address" placeholder="123, Main Street, Colombo 05" required />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PropertyInformation() {
+  return (
+    <div className="space-y-4">
+      <h3 className="text-lg">Property Information</h3>
+      
+      <Alert>
+        <Info className="h-4 w-4" />
+        <AlertDescription>
+          This information helps us determine the best solar solution for your property.
+        </AlertDescription>
+      </Alert>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-2">
+          <Label htmlFor="propertyType">
+            Property Type *
+            <InfoTooltip text="Type of building where solar panels will be installed" />
+          </Label>
+          <Select required>
+            <SelectTrigger>
+              <SelectValue placeholder="Select property type" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="residential">Residential House</SelectItem>
+              <SelectItem value="apartment">Apartment</SelectItem>
+              <SelectItem value="commercial">Commercial Building</SelectItem>
+              <SelectItem value="industrial">Industrial Facility</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="roofType">
+            Roof Type *
+            <InfoTooltip text="The material your roof is made of" />
+          </Label>
+          <Select required>
+            <SelectTrigger>
+              <SelectValue placeholder="Select roof type" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="tile">Tile Roof</SelectItem>
+              <SelectItem value="metal">Metal Sheet</SelectItem>
+              <SelectItem value="concrete">Concrete Flat Roof</SelectItem>
+              <SelectItem value="asbestos">Asbestos</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="roofArea">
+            Approximate Roof Area (sq ft) *
+            <InfoTooltip text="Estimated area available for solar panel installation" />
+          </Label>
+          <Input id="roofArea" type="number" placeholder="1000" required />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="roofOrientation">
+            Roof Orientation *
+            <InfoTooltip text="The direction your roof faces (South-facing is ideal)" />
+          </Label>
+          <Select required>
+            <SelectTrigger>
+              <SelectValue placeholder="Select orientation" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="north">North</SelectItem>
+              <SelectItem value="south">South</SelectItem>
+              <SelectItem value="east">East</SelectItem>
+              <SelectItem value="west">West</SelectItem>
+              <SelectItem value="mixed">Mixed</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="shading">
+            Shading Conditions *
+            <InfoTooltip text="How much shade falls on your roof throughout the day" />
+          </Label>
+          <Select required>
+            <SelectTrigger>
+              <SelectValue placeholder="Select shading" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="none">No shade (Full sun all day)</SelectItem>
+              <SelectItem value="partial">Partial shade (Some shade during day)</SelectItem>
+              <SelectItem value="heavy">Heavy shade (Mostly shaded)</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="ownership">Property Ownership *</Label>
+          <Select required>
+            <SelectTrigger>
+              <SelectValue placeholder="Select ownership" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="owned">I own this property</SelectItem>
+              <SelectItem value="rented">I rent this property</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TechnicalInformation() {
+  return (
+    <div className="space-y-4">
+      <h3 className="text-lg">Technical & Energy Information</h3>
+      
+      <Alert>
+        <Info className="h-4 w-4" />
+        <AlertDescription>
+          You can find this information on your monthly electricity bill.
+        </AlertDescription>
+      </Alert>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-2">
+          <Label htmlFor="accountNumber">
+            CEB Account Number *
+            <InfoTooltip text="Your Ceylon Electricity Board account number" />
+          </Label>
+          <Input id="accountNumber" placeholder="1234567890" required />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="monthlyConsumption">
+            Average Monthly Consumption (kWh) *
+            <InfoTooltip text="Average units consumed per month (check your electricity bill)" />
+          </Label>
+          <Input id="monthlyConsumption" type="number" placeholder="300" required />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="monthlyBill">
+            Average Monthly Bill (Rs) *
+            <InfoTooltip text="Average amount you pay monthly for electricity" />
+          </Label>
+          <Input id="monthlyBill" type="number" placeholder="15000" required />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="desiredCapacity">
+            Desired System Capacity (kW) *
+            <InfoTooltip text="How much solar power capacity you want (if unsure, select 'Not Sure')" />
+          </Label>
+          <Select required>
+            <SelectTrigger>
+              <SelectValue placeholder="Select capacity" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="unknown">Not Sure - Let installer recommend</SelectItem>
+              <SelectItem value="3">3 kW</SelectItem>
+              <SelectItem value="5">5 kW</SelectItem>
+              <SelectItem value="10">10 kW</SelectItem>
+              <SelectItem value="15">15 kW</SelectItem>
+              <SelectItem value="20">20+ kW</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="connectionType">
+            Current Connection Type *
+            <InfoTooltip text="Your current electricity connection type with CEB" />
+          </Label>
+          <Select required>
+            <SelectTrigger>
+              <SelectValue placeholder="Select connection type" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="single">Single Phase</SelectItem>
+              <SelectItem value="three">Three Phase</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="existingSolar">Do you have existing solar panels? *</Label>
+          <Select required>
+            <SelectTrigger>
+              <SelectValue placeholder="Select option" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="no">No</SelectItem>
+              <SelectItem value="yes">Yes - Want to expand</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="space-y-2 md:col-span-2">
+          <Label htmlFor="specialRequirements">
+            Special Requirements or Notes (Optional)
+            <InfoTooltip text="Any additional information that might be helpful" />
+          </Label>
+          <Textarea 
+            id="specialRequirements" 
+            placeholder="E.g., Prefer specific brand, need battery backup, etc."
+            rows={3}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DocumentUpload() {
+  return (
+    <div className="space-y-4">
+      <h3 className="text-lg">Document Upload</h3>
+      
+      <Alert>
+        <Info className="h-4 w-4" />
+        <AlertDescription>
+          Please upload clear copies of the following documents. Accepted formats: PDF, JPG, PNG (Max 5MB each)
+        </AlertDescription>
+      </Alert>
+
+      <div className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="nicUpload">
+            National Identity Card (Front & Back) *
+            <InfoTooltip text="Upload both sides of your NIC as a single file or separately" />
+          </Label>
+          <div className="border-2 border-dashed rounded-lg p-6 text-center hover:border-primary transition-colors cursor-pointer">
+            <Upload className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />
+            <p className="text-sm text-muted-foreground mb-2">
+              Click to upload or drag and drop
+            </p>
+            <Input id="nicUpload" type="file" accept=".pdf,.jpg,.jpeg,.png" className="hidden" required />
+            <Button type="button" variant="outline" size="sm" onClick={() => document.getElementById('nicUpload')?.click()}>
+              Choose File
+            </Button>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="bankUpload">
+            Bank Account Details *
+            <InfoTooltip text="Bank statement or passbook showing account holder name and account number" />
+          </Label>
+          <div className="border-2 border-dashed rounded-lg p-6 text-center hover:border-primary transition-colors cursor-pointer">
+            <Upload className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />
+            <p className="text-sm text-muted-foreground mb-2">
+              Click to upload or drag and drop
+            </p>
+            <Input id="bankUpload" type="file" accept=".pdf,.jpg,.jpeg,.png" className="hidden" required />
+            <Button type="button" variant="outline" size="sm" onClick={() => document.getElementById('bankUpload')?.click()}>
+              Choose File
+            </Button>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="billUpload">
+            Recent Electricity Bill (Last 3 months) *
+            <InfoTooltip text="Your most recent CEB electricity bill showing consumption and account details" />
+          </Label>
+          <div className="border-2 border-dashed rounded-lg p-6 text-center hover:border-primary transition-colors cursor-pointer">
+            <Upload className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />
+            <p className="text-sm text-muted-foreground mb-2">
+              Click to upload or drag and drop
+            </p>
+            <Input id="billUpload" type="file" accept=".pdf,.jpg,.jpeg,.png" className="hidden" required />
+            <Button type="button" variant="outline" size="sm" onClick={() => document.getElementById('billUpload')?.click()}>
+              Choose File
+            </Button>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="propertyUpload">
+            Property Ownership Document (Optional)
+            <InfoTooltip text="Deed or lease agreement if available" />
+          </Label>
+          <div className="border-2 border-dashed rounded-lg p-6 text-center hover:border-primary transition-colors cursor-pointer">
+            <Upload className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />
+            <p className="text-sm text-muted-foreground mb-2">
+              Click to upload or drag and drop
+            </p>
+            <Input id="propertyUpload" type="file" accept=".pdf,.jpg,.jpeg,.png" className="hidden" />
+            <Button type="button" variant="outline" size="sm" onClick={() => document.getElementById('propertyUpload')?.click()}>
+              Choose File
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <Alert className="mt-6">
+        <CheckCircle2 className="h-4 w-4 text-green-600" />
+        <AlertDescription>
+          After submission, a CEB officer will review your application and schedule a site visit within 5-7 business days.
+        </AlertDescription>
+      </Alert>
+    </div>
+  );
+}
+
+function InfoTooltip({ text }: { text: string }) {
+  return (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Info className="w-4 h-4 inline-block ml-1 cursor-help text-muted-foreground" />
+        </TooltipTrigger>
+        <TooltipContent className="max-w-xs">
+          <p>{text}</p>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  );
+}
+applicationStatus.tsx
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { Button } from '../ui/button';
+import { ArrowLeft, CheckCircle2, Clock, AlertCircle, Calendar, CreditCard } from 'lucide-react';
+import { CustomerView } from '../CustomerDashboard';
+import { Badge } from '../ui/badge';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
+
+interface ApplicationStatusProps {
+  onBack: () => void;
+  onNavigate: (view: CustomerView) => void;
+}
+
+export function ApplicationStatus({ onBack, onNavigate }: ApplicationStatusProps) {
+  // Mock application status
+  const applicationStatus = {
+    id: 'APP-2025-001234',
+    submittedDate: 'Nov 28, 2025',
+    currentStage: 'site-visit-scheduled',
+    siteVisitDate: 'Dec 15, 2025',
+    siteVisitTime: '10:00 AM',
+    officer: {
+      name: 'Mr. Perera',
+      phone: '+94 71 234 5678',
+    },
+  };
+
+  const stages = [
+    { id: 'submitted', label: 'Application Submitted', status: 'completed', date: 'Nov 28, 2025' },
+    { id: 'review', label: 'Document Review', status: 'completed', date: 'Nov 30, 2025' },
+    { id: 'site-visit-scheduled', label: 'Site Visit Scheduled', status: 'current', date: 'Dec 15, 2025' },
+    { id: 'approval', label: 'CEB Approval', status: 'pending', date: null },
+    { id: 'payment', label: 'Authority Fee Payment', status: 'pending', date: null },
+    { id: 'installer', label: 'Select Installer', status: 'pending', date: null },
+  ];
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Button variant="ghost" onClick={onBack} className="mb-4">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
+      </Button>
+
+      <div className="space-y-6">
+        {/* Header */}
+        <Card>
+          <CardHeader>
+            <div className="flex justify-between items-start">
+              <div>
+                <CardTitle>Application Status</CardTitle>
+                <CardDescription>Application ID: {applicationStatus.id}</CardDescription>
+              </div>
+              <Badge variant="outline" className="bg-blue-50 text-blue-700">In Progress</Badge>
+            </div>
+          </CardHeader>
+        </Card>
+
+        {/* Site Visit Alert */}
+        <Alert className="border-blue-200 bg-blue-50">
+          <Calendar className="h-4 w-4 text-blue-600" />
+          <AlertTitle className="text-blue-900">Site Visit Scheduled</AlertTitle>
+          <AlertDescription className="text-blue-800">
+            Your site visit is scheduled for <strong>{applicationStatus.siteVisitDate}</strong> at <strong>{applicationStatus.siteVisitTime}</strong>.
+            <br />
+            Officer: {applicationStatus.officer.name} ({applicationStatus.officer.phone})
+          </AlertDescription>
+        </Alert>
+
+        {/* Progress Timeline */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Application Progress</CardTitle>
+            <CardDescription>Track your application through each stage</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-6">
+              {stages.map((stage, index) => (
+                <div key={stage.id} className="flex gap-4">
+                  <div className="flex flex-col items-center">
+                    <div
+                      className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                        stage.status === 'completed'
+                          ? 'bg-green-100 text-green-600'
+                          : stage.status === 'current'
+                          ? 'bg-blue-100 text-blue-600'
+                          : 'bg-gray-100 text-gray-400'
+                      }`}
+                    >
+                      {stage.status === 'completed' ? (
+                        <CheckCircle2 className="w-5 h-5" />
+                      ) : stage.status === 'current' ? (
+                        <Clock className="w-5 h-5" />
+                      ) : (
+                        <AlertCircle className="w-5 h-5" />
+                      )}
+                    </div>
+                    {index < stages.length - 1 && (
+                      <div
+                        className={`w-0.5 h-16 ${
+                          stage.status === 'completed' ? 'bg-green-200' : 'bg-gray-200'
+                        }`}
+                      />
+                    )}
+                  </div>
+                  <div className="flex-1 pb-8">
+                    <h4 className={stage.status === 'current' ? 'text-blue-600' : ''}>{stage.label}</h4>
+                    {stage.date && (
+                      <p className="text-sm text-muted-foreground">{stage.date}</p>
+                    )}
+                    {stage.status === 'current' && (
+                      <p className="text-sm text-blue-600 mt-1">Currently in progress</p>
+                    )}
+                    {stage.status === 'completed' && (
+                      <Badge variant="outline" className="mt-2 text-green-600 border-green-200">
+                        Completed
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Actions */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Next Steps</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <Alert>
+              <AlertCircle className="h-4 w-4" />
+              <AlertDescription>
+                Please ensure someone is available at the property on {applicationStatus.siteVisitDate} at {applicationStatus.siteVisitTime} for the site inspection.
+              </AlertDescription>
+            </Alert>
+
+            <div className="flex gap-4">
+              <Button variant="outline" onClick={() => onNavigate('notifications')}>
+                View All Notifications
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Mock Approval Section (for demo) */}
+        <Card className="border-green-200">
+          <CardHeader>
+            <CardTitle className="text-green-600">Application Approved! (Demo)</CardTitle>
+            <CardDescription>Your application has been approved by CEB</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <Alert>
+              <CheckCircle2 className="h-4 w-4 text-green-600" />
+              <AlertDescription>
+                Congratulations! Your site visit was successful and your application has been approved.
+                Please proceed with the authority fee payment to continue.
+              </AlertDescription>
+            </Alert>
+
+            <div className="bg-gray-50 p-4 rounded-lg">
+              <h4 className="mb-2">Authority Fee Payment</h4>
+              <div className="flex justify-between items-center mb-4">
+                <span>CEB Authority Fee</span>
+                <span className="text-lg">Rs 25,000</span>
+              </div>
+              <Button onClick={() => onNavigate('payments')} className="w-full">
+                <CreditCard className="w-4 h-4 mr-2" />
+                Proceed to Payment
+              </Button>
+            </div>
+
+            <div className="pt-4 border-t">
+              <p className="text-sm text-muted-foreground mb-4">
+                After payment, you can select an installer through packages or bidding system.
+              </p>
+              <Button variant="outline" onClick={() => onNavigate('find-installer')} className="w-full">
+                Browse Solar Installers
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
+billing.tsx
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { Button } from '../ui/button';
+import { ArrowLeft, Download, TrendingDown, Zap, Leaf, DollarSign } from 'lucide-react';
+import { Badge } from '../ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
+
+interface BillingProps {
+  onBack: () => void;
+}
+
+export function Billing({ onBack }: BillingProps) {
+  const currentBill = {
+    month: 'November 2025',
+    totalConsumption: 420,
+    solarGeneration: 580,
+    gridImport: 95,
+    gridExport: 255,
+    netConsumption: -160, // negative means net export
+    amount: -3520, // credit
+    dueDate: 'Dec 10, 2025',
+  };
+
+  const billingHistory = [
+    { month: 'October 2025', consumption: 400, generation: 550, amount: -3300, status: 'Credited' },
+    { month: 'September 2025', consumption: 450, generation: 600, amount: -3630, status: 'Credited' },
+    { month: 'August 2025', consumption: 480, generation: 620, amount: -3080, status: 'Credited' },
+  ];
+
+  const stats = {
+    totalSaved: 48500,
+    co2Prevented: 1245,
+    treesEquivalent: 52,
+    totalGenerated: 3540,
+  };
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Button variant="ghost" onClick={onBack} className="mb-4">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
+      </Button>
+
+      <div className="mb-6">
+        <h2 className="text-2xl mb-2">Billing & Usage</h2>
+        <p className="text-muted-foreground">
+          Monitor your energy consumption and solar generation
+        </p>
+      </div>
+
+      {/* Stats Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm text-muted-foreground flex items-center gap-2">
+              <DollarSign className="w-4 h-4" />
+              Total Savings
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl text-green-600">Rs {stats.totalSaved.toLocaleString()}</div>
+            <p className="text-xs text-muted-foreground mt-1">Since installation</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm text-muted-foreground flex items-center gap-2">
+              <Leaf className="w-4 h-4" />
+              CO₂ Prevented
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl">{stats.co2Prevented} kg</div>
+            <p className="text-xs text-muted-foreground mt-1">{stats.treesEquivalent} trees equivalent</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm text-muted-foreground flex items-center gap-2">
+              <Zap className="w-4 h-4" />
+              Energy Generated
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl">{stats.totalGenerated} kWh</div>
+            <p className="text-xs text-muted-foreground mt-1">Total generation</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm text-muted-foreground flex items-center gap-2">
+              <TrendingDown className="w-4 h-4" />
+              Grid Dependency
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl">18%</div>
+            <p className="text-xs text-muted-foreground mt-1">82% self-sufficient</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Current Bill */}
+      <Card className="mb-8 border-l-4 border-l-green-600">
+        <CardHeader>
+          <div className="flex justify-between items-start">
+            <div>
+              <CardTitle>Current Bill - {currentBill.month}</CardTitle>
+              <CardDescription>Net metering calculation</CardDescription>
+            </div>
+            <Badge className="bg-green-100 text-green-700">
+              Credit Balance
+            </Badge>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground">Solar Generation</p>
+              <p className="text-2xl text-green-600">{currentBill.solarGeneration} kWh</p>
+            </div>
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground">Grid Import</p>
+              <p className="text-2xl text-orange-600">{currentBill.gridImport} kWh</p>
+            </div>
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground">Grid Export</p>
+              <p className="text-2xl text-blue-600">{currentBill.gridExport} kWh</p>
+            </div>
+          </div>
+
+          <div className="border-t pt-6">
+            <div className="flex justify-between items-center mb-4">
+              <span className="text-lg">Net Energy Balance</span>
+              <span className="text-2xl text-green-600">
+                {Math.abs(currentBill.netConsumption)} kWh (Export)
+              </span>
+            </div>
+            <div className="flex justify-between items-center mb-6">
+              <span className="text-lg">Amount</span>
+              <span className="text-3xl text-green-600">
+                Rs {Math.abs(currentBill.amount).toLocaleString()} (Credit)
+              </span>
+            </div>
+            <p className="text-sm text-muted-foreground mb-4">
+              Due Date: {currentBill.dueDate}
+            </p>
+            <Button variant="outline" className="w-full">
+              <Download className="w-4 h-4 mr-2" />
+              Download Bill
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Billing History */}
+      <Tabs defaultValue="history">
+        <TabsList>
+          <TabsTrigger value="history">Billing History</TabsTrigger>
+          <TabsTrigger value="usage">Usage Chart</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="history" className="mt-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Previous Bills</CardTitle>
+              <CardDescription>Your billing history and payments</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {billingHistory.map((bill) => (
+                  <div key={bill.month} className="flex justify-between items-center p-4 border rounded-lg">
+                    <div className="flex-1">
+                      <h4 className="mb-1">{bill.month}</h4>
+                      <div className="flex gap-4 text-sm text-muted-foreground">
+                        <span>Generated: {bill.generation} kWh</span>
+                        <span>Consumed: {bill.consumption} kWh</span>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-lg text-green-600 mb-1">
+                        Rs {Math.abs(bill.amount).toLocaleString()}
+                      </div>
+                      <Badge variant="outline" className="bg-green-50 text-green-700">
+                        {bill.status}
+                      </Badge>
+                    </div>
+                    <Button variant="ghost" size="sm" className="ml-4">
+                      <Download className="w-4 h-4" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="usage" className="mt-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Energy Usage Chart</CardTitle>
+              <CardDescription>Monthly solar generation vs consumption</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="h-64 flex items-center justify-center text-muted-foreground">
+                <div className="text-center">
+                  <Zap className="w-12 h-12 mx-auto mb-2 opacity-50" />
+                  <p>Usage chart visualization would be displayed here</p>
+                  <p className="text-sm">(Using Recharts library)</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
+customerHome.tsx
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { Button } from '../ui/button';
+import { FileText, Search, CreditCard, FileCheck, Receipt, Leaf, ArrowRight } from 'lucide-react';
+import { CustomerView } from '../CustomerDashboard';
+import { Progress } from '../ui/progress';
+
+interface CustomerHomeProps {
+  onNavigate: (view: CustomerView) => void;
+}
+
+export function CustomerHome({ onNavigate }: CustomerHomeProps) {
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {/* Welcome Banner */}
+      <div className="bg-gradient-to-r from-blue-600 to-green-600 rounded-lg p-8 text-white mb-8">
+        <h2 className="text-3xl mb-2">Welcome to Solar Installation System</h2>
+        <p className="text-lg opacity-90">
+          Start your journey to clean, renewable energy
+        </p>
+      </div>
+
+      {/* Current Application Status */}
+      <Card className="mb-8 border-l-4 border-l-blue-600">
+        <CardHeader>
+          <CardTitle>Current Application Status</CardTitle>
+          <CardDescription>Track your solar installation progress</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="flex justify-between items-center">
+              <span>Application Submitted</span>
+              <span className="text-green-600">Completed</span>
+            </div>
+            <Progress value={60} />
+            <p className="text-sm text-muted-foreground">
+              Your application is under review. A site visit has been scheduled for Dec 15, 2025.
+            </p>
+            <Button onClick={() => onNavigate('status')} variant="outline">
+              View Full Status <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Quick Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm text-muted-foreground">CO₂ Prevented</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-end gap-2">
+              <span className="text-3xl">1,245</span>
+              <span className="text-muted-foreground mb-1">kg</span>
+            </div>
+            <div className="flex items-center gap-2 mt-2 text-sm text-green-600">
+              <Leaf className="w-4 h-4" />
+              <span>Equivalent to 52 trees planted</span>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm text-muted-foreground">Energy Generated</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-end gap-2">
+              <span className="text-3xl">3,540</span>
+              <span className="text-muted-foreground mb-1">kWh</span>
+            </div>
+            <p className="text-sm text-muted-foreground mt-2">This month: 420 kWh</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm text-muted-foreground">Cost Savings</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-end gap-2">
+              <span className="text-3xl">Rs 48,500</span>
+            </div>
+            <p className="text-sm text-muted-foreground mt-2">Since installation</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Quick Actions */}
+      <h3 className="text-xl mb-4">Quick Actions</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => onNavigate('apply')}>
+          <CardHeader>
+            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+              <FileText className="w-6 h-6 text-blue-600" />
+            </div>
+            <CardTitle>New Application</CardTitle>
+            <CardDescription>Apply for solar panel installation</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button variant="ghost" className="w-full">
+              Start Application <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => onNavigate('status')}>
+          <CardHeader>
+            <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+              <FileCheck className="w-6 h-6 text-green-600" />
+            </div>
+            <CardTitle>Application Status</CardTitle>
+            <CardDescription>Track your application progress</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button variant="ghost" className="w-full">
+              View Status <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => onNavigate('find-installer')}>
+          <CardHeader>
+            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+              <Search className="w-6 h-6 text-purple-600" />
+            </div>
+            <CardTitle>Find Installer</CardTitle>
+            <CardDescription>Browse packages or open a bid</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button variant="ghost" className="w-full">
+              Find Installer <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => onNavigate('payments')}>
+          <CardHeader>
+            <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+              <CreditCard className="w-6 h-6 text-orange-600" />
+            </div>
+            <CardTitle>Payments</CardTitle>
+            <CardDescription>Manage payments and invoices</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button variant="ghost" className="w-full">
+              View Payments <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => onNavigate('agreements')}>
+          <CardHeader>
+            <div className="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mb-4">
+              <FileCheck className="w-6 h-6 text-teal-600" />
+            </div>
+            <CardTitle>Agreements</CardTitle>
+            <CardDescription>View and sign agreements</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button variant="ghost" className="w-full">
+              View Agreements <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => onNavigate('billing')}>
+          <CardHeader>
+            <div className="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center mb-4">
+              <Receipt className="w-6 h-6 text-pink-600" />
+            </div>
+            <CardTitle>Billing</CardTitle>
+            <CardDescription>View monthly bills and usage</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button variant="ghost" className="w-full">
+              View Bills <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
+findInstaller.tsx
+import { useState } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { Button } from '../ui/button';
+import { ArrowLeft, Package, Gavel, Star, MapPin, CheckCircle2, Timer, TrendingUp } from 'lucide-react';
+import { CustomerView } from '../CustomerDashboard';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
+import { Badge } from '../ui/badge';
+import { Input } from '../ui/input';
+import { Label } from '../ui/label';
+import { Textarea } from '../ui/textarea';
+import { Alert, AlertDescription } from '../ui/alert';
+import { Progress } from '../ui/progress';
+
+interface FindInstallerProps {
+  onBack: () => void;
+  onNavigate: (view: CustomerView) => void;
+}
+
+export function FindInstaller({ onBack, onNavigate }: FindInstallerProps) {
+  const [selectedTab, setSelectedTab] = useState('packages');
+  const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
+  const [bidSubmitted, setBidSubmitted] = useState(false);
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Button variant="ghost" onClick={onBack} className="mb-4">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back
+      </Button>
+
+      <div className="mb-6">
+        <h2 className="text-2xl mb-2">Find Solar Installer</h2>
+        <p className="text-muted-foreground">
+          Choose between browsing available packages or opening a bid for installers
+        </p>
+      </div>
+
+      <Tabs value={selectedTab} onValueChange={setSelectedTab}>
+        <TabsList className="grid w-full grid-cols-2 mb-6">
+          <TabsTrigger value="packages" className="gap-2">
+            <Package className="w-4 h-4" />
+            Browse Packages
+          </TabsTrigger>
+          <TabsTrigger value="bidding" className="gap-2">
+            <Gavel className="w-4 h-4" />
+            Open Bidding
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="packages">
+          <PackagesBrowser onSelectPackage={setSelectedPackage} onNavigate={onNavigate} />
+        </TabsContent>
+
+        <TabsContent value="bidding">
+          <BiddingSystem bidSubmitted={bidSubmitted} onSubmitBid={() => setBidSubmitted(true)} onNavigate={onNavigate} />
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
+
+interface PackagesBrowserProps {
+  onSelectPackage: (id: string) => void;
+  onNavigate: (view: CustomerView) => void;
+}
+
+function PackagesBrowser({ onSelectPackage, onNavigate }: PackagesBrowserProps) {
+  const installers = [
+    {
+      id: '1',
+      name: 'SunPower Solutions',
+      rating: 4.8,
+      reviews: 127,
+      location: 'Colombo',
+      verified: true,
+      packages: [
+        { id: 'p1', name: '3kW Residential', price: 450000, capacity: '3kW', panels: 8, warranty: '25 years' },
+        { id: 'p2', name: '5kW Premium', price: 720000, capacity: '5kW', panels: 13, warranty: '25 years' },
+      ],
+    },
+    {
+      id: '2',
+      name: 'Green Energy Lanka',
+      rating: 4.9,
+      reviews: 203,
+      location: 'Kandy',
+      verified: true,
+      packages: [
+        { id: 'p3', name: '3kW Standard', price: 425000, capacity: '3kW', panels: 8, warranty: '20 years' },
+        { id: 'p4', name: '5kW Deluxe', price: 695000, capacity: '5kW', panels: 13, warranty: '25 years' },
+        { id: 'p5', name: '10kW Commercial', price: 1350000, capacity: '10kW', panels: 26, warranty: '25 years' },
+      ],
+    },
+    {
+      id: '3',
+      name: 'EcoSolar Systems',
+      rating: 4.7,
+      reviews: 89,
+      location: 'Galle',
+      verified: true,
+      packages: [
+        { id: 'p6', name: '3kW Budget', price: 395000, capacity: '3kW', panels: 8, warranty: '15 years' },
+        { id: 'p7', name: '5kW Standard', price: 680000, capacity: '5kW', panels: 13, warranty: '20 years' },
+      ],
+    },
+  ];
+
+  const [selectedInstaller, setSelectedInstaller] = useState<string | null>(null);
+
+  return (
+    <div className="space-y-6">
+      <Alert>
+        <Package className="h-4 w-4" />
+        <AlertDescription>
+          Browse packages from verified solar installers. Compare prices, ratings, and features to find the best option for you.
+        </AlertDescription>
+      </Alert>
+
+      <div className="grid grid-cols-1 gap-6">
+        {installers.map((installer) => (
+          <Card key={installer.id} className="overflow-hidden">
+            <CardHeader className="bg-gradient-to-r from-blue-50 to-green-50">
+              <div className="flex justify-between items-start">
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <CardTitle>{installer.name}</CardTitle>
+                    {installer.verified && (
+                      <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                        <CheckCircle2 className="w-3 h-3 mr-1" />
+                        Verified
+                      </Badge>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                    <div className="flex items-center gap-1">
+                      <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                      <span>{installer.rating}</span>
+                      <span>({installer.reviews} reviews)</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <MapPin className="w-4 h-4" />
+                      <span>{installer.location}</span>
+                    </div>
+                  </div>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setSelectedInstaller(selectedInstaller === installer.id ? null : installer.id)}
+                >
+                  {selectedInstaller === installer.id ? 'Hide' : 'View'} Packages
+                </Button>
+              </div>
+            </CardHeader>
+
+            {selectedInstaller === installer.id && (
+              <CardContent className="pt-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {installer.packages.map((pkg) => (
+                    <Card key={pkg.id} className="border-2 hover:border-primary transition-colors">
+                      <CardHeader>
+                        <CardTitle className="text-lg">{pkg.name}</CardTitle>
+                        <div className="text-2xl text-primary">
+                          Rs {pkg.price.toLocaleString()}
+                        </div>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Capacity:</span>
+                            <span>{pkg.capacity}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Solar Panels:</span>
+                            <span>{pkg.panels} panels</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Warranty:</span>
+                            <span>{pkg.warranty}</span>
+                          </div>
+                        </div>
+                        <Button 
+                          className="w-full mt-4"
+                          onClick={() => {
+                            onSelectPackage(pkg.id);
+                            onNavigate('payments');
+                          }}
+                        >
+                          Select Package
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            )}
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+interface BiddingSystemProps {
+  bidSubmitted: boolean;
+  onSubmitBid: () => void;
+  onNavigate: (view: CustomerView) => void;
+}
+
+function BiddingSystem({ bidSubmitted, onSubmitBid, onNavigate }: BiddingSystemProps) {
+  const [timeRemaining] = useState(42); // hours
+
+  const mockBids = [
+    { id: '1', installer: 'SunPower Solutions', amount: 680000, rating: 4.8, timeline: '2 weeks', message: 'Premium quality panels with extended warranty' },
+    { id: '2', installer: 'Green Energy Lanka', amount: 655000, rating: 4.9, timeline: '3 weeks', message: 'Best value with excellent service' },
+    { id: '3', installer: 'EcoSolar Systems', amount: 695000, rating: 4.7, timeline: '10 days', message: 'Fastest installation available' },
+  ];
+
+  if (!bidSubmitted) {
+    return (
+      <div className="space-y-6">
+        <Alert>
+          <Gavel className="h-4 w-4" />
+          <AlertDescription>
+            Open a bid for your solar installation project. Installers will have 48 hours to submit their proposals. 
+            You can review and approve the best offer, or browse packages if no suitable bid is received.
+          </AlertDescription>
+        </Alert>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Create Bid Request</CardTitle>
+            <CardDescription>Provide details about your solar installation requirements</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label>Desired System Capacity</Label>
+                <Input defaultValue="5 kW" />
+              </div>
+              <div className="space-y-2">
+                <Label>Preferred Installation Timeline</Label>
+                <Input placeholder="e.g., Within 1 month" />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label>Budget Range (Optional)</Label>
+              <div className="grid grid-cols-2 gap-4">
+                <Input placeholder="Min (Rs)" />
+                <Input placeholder="Max (Rs)" />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label>Additional Requirements</Label>
+              <Textarea 
+                placeholder="Describe any specific requirements, preferred brands, battery backup needs, etc."
+                rows={4}
+              />
+            </div>
+
+            <Alert className="bg-blue-50 border-blue-200">
+              <Timer className="h-4 w-4 text-blue-600" />
+              <AlertDescription className="text-blue-900">
+                Once submitted, your bid will be open for <strong>48 hours</strong>. You'll receive notifications as installers submit their proposals.
+              </AlertDescription>
+            </Alert>
+
+            <Button onClick={onSubmitBid} className="w-full" size="lg">
+              Open Bid for Installers
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <Alert className="border-blue-200 bg-blue-50">
+        <Timer className="h-4 w-4 text-blue-600" />
+        <AlertDescription className="text-blue-900">
+          Your bid is active. Time remaining: <strong>{timeRemaining} hours</strong>
+        </AlertDescription>
+      </Alert>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Received Bids ({mockBids.length})</CardTitle>
+          <CardDescription>Review proposals from installers and select the best option</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Progress value={(48 - timeRemaining) / 48 * 100} className="mb-6" />
+          
+          <div className="space-y-4">
+            {mockBids.map((bid) => (
+              <Card key={bid.id} className="border-2 hover:border-primary transition-colors">
+                <CardContent className="pt-6">
+                  <div className="flex justify-between items-start mb-4">
+                    <div>
+                      <h4 className="text-lg mb-1">{bid.installer}</h4>
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                        <span>{bid.rating}</span>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-2xl text-primary">Rs {bid.amount.toLocaleString()}</div>
+                      <div className="text-sm text-muted-foreground">{bid.timeline}</div>
+                    </div>
+                  </div>
+                  
+                  <p className="text-sm mb-4 text-muted-foreground">{bid.message}</p>
+                  
+                  <div className="flex gap-2">
+                    <Button 
+                      onClick={() => onNavigate('payments')}
+                      className="flex-1"
+                    >
+                      Accept Bid
+                    </Button>
+                    <Button variant="outline">View Details</Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <Alert className="mt-6">
+            <TrendingUp className="h-4 w-4" />
+            <AlertDescription>
+              If you don't approve any bid within 48 hours, the bidding will automatically close and you can browse available packages instead.
+            </AlertDescription>
+          </Alert>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+payment.tsx
+import { useState } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { Button } from '../ui/button';
+import { ArrowLeft, CreditCard, Download, CheckCircle2, Clock } from 'lucide-react';
+import { Badge } from '../ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
+import { Input } from '../ui/input';
+import { Label } from '../ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
+import { Alert, AlertDescription } from '../ui/alert';
+
+interface PaymentsProps {
+  onBack: () => void;
+}
+
+export function Payments({ onBack }: PaymentsProps) {
+  const [showPaymentForm, setShowPaymentForm] = useState(false);
+  const [selectedPayment, setSelectedPayment] = useState<string | null>(null);
+
+  const payments = [
+    {
+      id: '1',
+      type: 'CEB Authority Fee',
+      amount: 25000,
+      status: 'pending',
+      dueDate: 'Dec 20, 2025',
+      description: 'Required fee for solar installation approval',
+    },
+    {
+      id: '2',
+      type: 'Installer Advance Payment',
+      amount: 150000,
+      status: 'pending',
+      dueDate: 'After installer selection',
+      description: '30% advance payment to selected installer',
+    },
+  ];
+
+  const invoices = [
+    {
+      id: 'INV-2025-001',
+      type: 'CEB Authority Fee',
+      amount: 25000,
+      date: 'Nov 28, 2025',
+      status: 'paid',
+    },
+    {
+      id: 'INV-2025-002',
+      type: 'Installer Advance',
+      amount: 150000,
+      date: 'Dec 5, 2025',
+      status: 'paid',
+    },
+  ];
+
+  const handlePayment = (paymentId: string) => {
+    setSelectedPayment(paymentId);
+    setShowPaymentForm(true);
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Button variant="ghost" onClick={onBack} className="mb-4">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
+      </Button>
+
+      <div className="mb-6">
+        <h2 className="text-2xl mb-2">Payments & Invoices</h2>
+        <p className="text-muted-foreground">
+          Manage your payments and download invoices
+        </p>
+      </div>
+
+      {!showPaymentForm ? (
+        <Tabs defaultValue="pending">
+          <TabsList className="mb-6">
+            <TabsTrigger value="pending">Pending Payments</TabsTrigger>
+            <TabsTrigger value="history">Payment History</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="pending" className="space-y-4">
+            {payments.map((payment) => (
+              <Card key={payment.id}>
+                <CardHeader>
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <CardTitle>{payment.type}</CardTitle>
+                      <CardDescription>{payment.description}</CardDescription>
+                    </div>
+                    <Badge variant={payment.status === 'pending' ? 'outline' : 'default'}>
+                      {payment.status === 'pending' ? (
+                        <>
+                          <Clock className="w-3 h-3 mr-1" />
+                          Pending
+                        </>
+                      ) : (
+                        <>
+                          <CheckCircle2 className="w-3 h-3 mr-1" />
+                          Paid
+                        </>
+                      )}
+                    </Badge>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <div className="text-2xl mb-1">Rs {payment.amount.toLocaleString()}</div>
+                      <div className="text-sm text-muted-foreground">Due: {payment.dueDate}</div>
+                    </div>
+                    <Button onClick={() => handlePayment(payment.id)}>
+                      <CreditCard className="w-4 h-4 mr-2" />
+                      Pay Now
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </TabsContent>
+
+          <TabsContent value="history" className="space-y-4">
+            {invoices.map((invoice) => (
+              <Card key={invoice.id}>
+                <CardContent className="pt-6">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <h4 className="mb-1">{invoice.type}</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Invoice #{invoice.id} • {invoice.date}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <div className="text-right">
+                        <div className="text-lg">Rs {invoice.amount.toLocaleString()}</div>
+                        <Badge variant="outline" className="bg-green-50 text-green-700">
+                          <CheckCircle2 className="w-3 h-3 mr-1" />
+                          Paid
+                        </Badge>
+                      </div>
+                      <Button variant="outline" size="sm">
+                        <Download className="w-4 h-4 mr-2" />
+                        Download
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </TabsContent>
+        </Tabs>
+      ) : (
+        <PaymentForm 
+          payment={payments.find(p => p.id === selectedPayment)!}
+          onBack={() => setShowPaymentForm(false)}
+        />
+      )}
+    </div>
+  );
+}
+
+function PaymentForm({ payment, onBack }: { payment: any; onBack: () => void }) {
+  const [paymentSuccess, setPaymentSuccess] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setPaymentSuccess(true);
+  };
+
+  if (paymentSuccess) {
+    return (
+      <Card>
+        <CardContent className="pt-6 text-center py-12">
+          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <CheckCircle2 className="w-8 h-8 text-green-600" />
+          </div>
+          <h3 className="text-2xl mb-2">Payment Successful!</h3>
+          <p className="text-muted-foreground mb-6">
+            Your payment of Rs {payment.amount.toLocaleString()} has been processed successfully.
+          </p>
+          <Alert className="mb-6">
+            <AlertDescription>
+              An invoice has been generated and sent to your email. You can also download it from the Payment History section.
+            </AlertDescription>
+          </Alert>
+          <div className="flex gap-4 justify-center">
+            <Button onClick={onBack}>Back to Payments</Button>
+            <Button variant="outline">
+              <Download className="w-4 h-4 mr-2" />
+              Download Invoice
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <Button variant="ghost" onClick={onBack} className="mb-2 w-fit">
+          <ArrowLeft className="w-4 h-4 mr-2" /> Back
+        </Button>
+        <CardTitle>Complete Payment</CardTitle>
+        <CardDescription>{payment.type}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="bg-gray-50 p-4 rounded-lg mb-6">
+          <div className="flex justify-between items-center">
+            <span>Amount to Pay</span>
+            <span className="text-2xl">Rs {payment.amount.toLocaleString()}</span>
+          </div>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-2">
+            <Label>Payment Method</Label>
+            <Select defaultValue="card">
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="card">Credit/Debit Card</SelectItem>
+                <SelectItem value="bank">Bank Transfer</SelectItem>
+                <SelectItem value="mobile">Mobile Payment</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="cardNumber">Card Number</Label>
+            <Input id="cardNumber" placeholder="1234 5678 9012 3456" required />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="expiry">Expiry Date</Label>
+              <Input id="expiry" placeholder="MM/YY" required />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="cvv">CVV</Label>
+              <Input id="cvv" placeholder="123" type="password" maxLength={3} required />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="name">Cardholder Name</Label>
+            <Input id="name" placeholder="John Doe" required />
+          </div>
+
+          <Alert>
+            <AlertDescription>
+              Your payment is processed securely. After successful payment, an invoice will be automatically generated.
+            </AlertDescription>
+          </Alert>
+
+          <Button type="submit" className="w-full" size="lg">
+            Pay Rs {payment.amount.toLocaleString()}
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
+this are one folder.
+
+
+
+
+
+
+ authPage.tsx
+import { useState } from 'react';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { Sun } from 'lucide-react';
+import { User, UserRole } from '../App';
+
+interface AuthPageProps {
+  onLogin: (user: User) => void;
+}
+
+export function AuthPage({ onLogin }: AuthPageProps) {
+  const [isLogin, setIsLogin] = useState(true);
+  const [role, setRole] = useState<'customer' | 'installer' | 'officer'>('customer');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
+  const [organization, setOrganization] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Mock login/registration
+    const user: User = {
+      id: Math.random().toString(36).substr(2, 9),
+      email,
+      name: isLogin ? `${role.charAt(0).toUpperCase() + role.slice(1)} User` : name,
+      role: role as UserRole,
+    };
+    
+    onLogin(user);
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-green-50 p-4">
+      <Card className="w-full max-w-md">
+        <CardHeader className="space-y-1 text-center">
+          <div className="flex justify-center mb-2">
+            <div className="bg-yellow-400 p-3 rounded-full">
+              <Sun className="w-8 h-8 text-white" />
+            </div>
+          </div>
+          <CardTitle className="text-2xl">Solar Installation System</CardTitle>
+          <CardDescription>
+            Connecting customers with solar energy solutions
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Tabs value={isLogin ? 'login' : 'register'} onValueChange={(v) => setIsLogin(v === 'login')}>
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="login">Login</TabsTrigger>
+              <TabsTrigger value="register">Register</TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="login">
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="role">I am a</Label>
+                  <Select value={role} onValueChange={(v) => setRole(v as any)}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="customer">Customer</SelectItem>
+                      <SelectItem value="installer">Solar Installer</SelectItem>
+                      <SelectItem value="officer">CEB Officer</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="name@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="password">Password</Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
+                </div>
+                
+                <Button type="submit" className="w-full">
+                  Login
+                </Button>
+              </form>
+            </TabsContent>
+            
+            <TabsContent value="register">
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="register-role">I am a</Label>
+                  <Select value={role} onValueChange={(v) => setRole(v as any)}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="customer">Customer</SelectItem>
+                      <SelectItem value="installer">Solar Installer</SelectItem>
+                      <SelectItem value="officer">CEB Officer</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="name">Full Name</Label>
+                  <Input
+                    id="name"
+                    type="text"
+                    placeholder="John Doe"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                  />
+                </div>
+
+                {role === 'installer' && (
+                  <div className="space-y-2">
+                    <Label htmlFor="organization">Organization Name</Label>
+                    <Input
+                      id="organization"
+                      type="text"
+                      placeholder="Solar Company Ltd"
+                      value={organization}
+                      onChange={(e) => setOrganization(e.target.value)}
+                      required
+                    />
+                    <p className="text-sm text-muted-foreground">
+                      Your organization will need to be verified by a CEB officer
+                    </p>
+                  </div>
+                )}
+                
+                <div className="space-y-2">
+                  <Label htmlFor="register-email">Email</Label>
+                  <Input
+                    id="register-email"
+                    type="email"
+                    placeholder="name@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="register-password">Password</Label>
+                  <Input
+                    id="register-password"
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
+                </div>
+                
+                <Button type="submit" className="w-full">
+                  Register
+                </Button>
+              </form>
+            </TabsContent>
+          </Tabs>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+customerDashboard.tsx
+import { useState } from 'react';
+import { User } from '../App';
+import { Header } from './Header';
+import { CustomerHome } from './customer/CustomerHome';
+import { ApplicationForm } from './customer/ApplicationForm';
+import { ApplicationStatus } from './customer/ApplicationStatus';
+import { FindInstaller } from './customer/FindInstaller';
+import { Payments } from './customer/Payments';
+import { Agreements } from './customer/Agreements';
+import { Billing } from './customer/Billing';
+import { NotificationCenter } from './NotificationCenter';
+
+interface CustomerDashboardProps {
+  user: User;
+  onLogout: () => void;
+}
+
+export type CustomerView = 
+  | 'home' 
+  | 'apply' 
+  | 'status' 
+  | 'find-installer' 
+  | 'payments' 
+  | 'agreements'
+  | 'billing'
+  | 'notifications';
+
+export function CustomerDashboard({ user, onLogout }: CustomerDashboardProps) {
+  const [currentView, setCurrentView] = useState<CustomerView>('home');
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <Header user={user} onLogout={onLogout} />
+      
+      {currentView === 'home' && <CustomerHome onNavigate={setCurrentView} />}
+      {currentView === 'apply' && <ApplicationForm onBack={() => setCurrentView('home')} onNavigate={setCurrentView} />}
+      {currentView === 'status' && <ApplicationStatus onBack={() => setCurrentView('home')} onNavigate={setCurrentView} />}
+      {currentView === 'find-installer' && <FindInstaller onBack={() => setCurrentView('status')} onNavigate={setCurrentView} />}
+      {currentView === 'payments' && <Payments onBack={() => setCurrentView('home')} />}
+      {currentView === 'agreements' && <Agreements onBack={() => setCurrentView('home')} />}
+      {currentView === 'billing' && <Billing onBack={() => setCurrentView('home')} />}
+      {currentView === 'notifications' && <NotificationCenter onBack={() => setCurrentView('home')} />}
+    </div>
+  );
+}
+
+
+
+header.tsx
+import { User } from '../App';
+import { Button } from './ui/button';
+import { Bell, LogOut, Sun } from 'lucide-react';
+import { Badge } from './ui/badge';
+
+interface HeaderProps {
+  user: User;
+  onLogout: () => void;
+  notificationCount?: number;
+}
+
+export function Header({ user, onLogout, notificationCount = 3 }: HeaderProps) {
+  return (
+    <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <div className="flex items-center gap-3">
+            <div className="bg-yellow-400 p-2 rounded-lg">
+              <Sun className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h1 className="text-lg">Solar Installation System</h1>
+              <p className="text-xs text-muted-foreground capitalize">{user.role} Portal</p>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-4">
+            <div className="text-right mr-4">
+              <p className="text-sm">{user.name}</p>
+              <p className="text-xs text-muted-foreground">{user.email}</p>
+            </div>
+            
+            <Button variant="ghost" size="icon" className="relative">
+              <Bell className="w-5 h-5" />
+              {notificationCount > 0 && (
+                <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs">
+                  {notificationCount}
+                </Badge>
+              )}
+            </Button>
+            
+            <Button variant="ghost" size="icon" onClick={onLogout}>
+              <LogOut className="w-5 h-5" />
+            </Button>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
+installerDasboard.tsx
+import { useState } from 'react';
+import { User } from '../App';
+import { Header } from './Header';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Button } from './ui/button';
+import { Package, Gavel, CheckCircle2, Clock, TrendingUp, DollarSign } from 'lucide-react';
+import { Badge } from './ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
+import { Alert, AlertDescription } from './ui/alert';
+
+interface InstallerDashboardProps {
+  user: User;
+  onLogout: () => void;
+}
+
+export function InstallerDashboard({ user, onLogout }: InstallerDashboardProps) {
+  const [view, setView] = useState<'home' | 'packages' | 'bids'>('home');
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <Header user={user} onLogout={onLogout} />
+      
+      {view === 'home' && <InstallerHome onNavigate={setView} />}
+      {view === 'packages' && <ManagePackages onBack={() => setView('home')} />}
+      {view === 'bids' && <ActiveBids onBack={() => setView('home')} />}
+    </div>
+  );
+}
+
+function InstallerHome({ onNavigate }: { onNavigate: (view: string) => void }) {
+  const stats = {
+    activeProjects: 5,
+    completedProjects: 42,
+    activeBids: 3,
+    revenue: 12500000,
+  };
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="mb-8">
+        <h2 className="text-2xl mb-2">Installer Dashboard</h2>
+        <Alert className="bg-yellow-50 border-yellow-200">
+          <AlertDescription className="text-yellow-900">
+            <strong>Organization Status:</strong> Verified by CEB ✓
+          </AlertDescription>
+        </Alert>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm text-muted-foreground">Active Projects</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl">{stats.activeProjects}</div>
+            <p className="text-sm text-muted-foreground mt-1">In progress</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm text-muted-foreground">Completed</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl text-green-600">{stats.completedProjects}</div>
+            <p className="text-sm text-muted-foreground mt-1">Total installations</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm text-muted-foreground">Active Bids</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl text-blue-600">{stats.activeBids}</div>
+            <p className="text-sm text-muted-foreground mt-1">Pending response</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm text-muted-foreground">Total Revenue</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl">Rs {(stats.revenue / 1000000).toFixed(1)}M</div>
+            <p className="text-sm text-muted-foreground mt-1">This year</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Quick Actions */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <Card className="cursor-pointer hover:shadow-lg transition-shadow" onClick={() => onNavigate('packages')}>
+          <CardHeader>
+            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+              <Package className="w-6 h-6 text-blue-600" />
+            </div>
+            <CardTitle>Manage Packages</CardTitle>
+            <CardDescription>Create and edit your solar packages</CardDescription>
+          </CardHeader>
+        </Card>
+
+        <Card className="cursor-pointer hover:shadow-lg transition-shadow" onClick={() => onNavigate('bids')}>
+          <CardHeader>
+            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+              <Gavel className="w-6 h-6 text-purple-600" />
+            </div>
+            <CardTitle>Active Bids</CardTitle>
+            <CardDescription>View and respond to customer bids</CardDescription>
+          </CardHeader>
+        </Card>
+
+        <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+              <TrendingUp className="w-6 h-6 text-green-600" />
+            </div>
+            <CardTitle>Analytics</CardTitle>
+            <CardDescription>View performance metrics</CardDescription>
+          </CardHeader>
+        </Card>
+      </div>
+
+      {/* Recent Orders */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Recent Orders</CardTitle>
+          <CardDescription>Latest customer orders and their status</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {[
+              { id: 'ORD-001', customer: 'John Perera', package: '5kW Premium', status: 'installation', amount: 720000 },
+              { id: 'ORD-002', customer: 'Sarah Silva', package: '3kW Standard', status: 'payment', amount: 450000 },
+              { id: 'ORD-003', customer: 'Kumar Fernando', package: '10kW Commercial', status: 'planning', amount: 1350000 },
+            ].map((order) => (
+              <div key={order.id} className="flex justify-between items-center p-4 border rounded-lg">
+                <div>
+                  <h4 className="mb-1">{order.customer}</h4>
+                  <p className="text-sm text-muted-foreground">{order.id} • {order.package}</p>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="text-right">
+                    <div className="text-lg">Rs {order.amount.toLocaleString()}</div>
+                    <Badge variant="outline">
+                      {order.status === 'installation' && <><Clock className="w-3 h-3 mr-1" /> Installing</>}
+                      {order.status === 'payment' && <>Awaiting Payment</>}
+                      {order.status === 'planning' && <>Planning</>}
+                    </Badge>
+                  </div>
+                  <Button variant="outline" size="sm">View</Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+function ManagePackages({ onBack }: { onBack: () => void }) {
+  const packages = [
+    { id: '1', name: '3kW Residential', capacity: '3kW', price: 450000, panels: 8, warranty: '25 years', active: true },
+    { id: '2', name: '5kW Premium', capacity: '5kW', price: 720000, panels: 13, warranty: '25 years', active: true },
+    { id: '3', name: '10kW Commercial', capacity: '10kW', price: 1350000, panels: 26, warranty: '25 years', active: false },
+  ];
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Button variant="ghost" onClick={onBack} className="mb-4">
+        Back to Dashboard
+      </Button>
+
+      <div className="flex justify-between items-center mb-6">
+        <div>
+          <h2 className="text-2xl mb-2">Manage Packages</h2>
+          <p className="text-muted-foreground">Create and manage your solar installation packages</p>
+        </div>
+        <Button>Add New Package</Button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {packages.map((pkg) => (
+          <Card key={pkg.id}>
+            <CardHeader>
+              <div className="flex justify-between items-start">
+                <CardTitle>{pkg.name}</CardTitle>
+                <Badge variant={pkg.active ? 'default' : 'outline'}>
+                  {pkg.active ? 'Active' : 'Inactive'}
+                </Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="text-2xl text-primary">Rs {pkg.price.toLocaleString()}</div>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Capacity:</span>
+                  <span>{pkg.capacity}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Panels:</span>
+                  <span>{pkg.panels}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Warranty:</span>
+                  <span>{pkg.warranty}</span>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <Button variant="outline" className="flex-1" size="sm">Edit</Button>
+                <Button variant="outline" className="flex-1" size="sm">
+                  {pkg.active ? 'Deactivate' : 'Activate'}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ActiveBids({ onBack }: { onBack: () => void }) {
+  const bids = [
+    {
+      id: '1',
+      customer: 'Kamal Jayasinghe',
+      location: 'Colombo 05',
+      capacity: '5kW',
+      budget: '600,000 - 750,000',
+      deadline: '18 hours',
+      requirements: 'Need installation within 1 month, prefer premium panels',
+    },
+    {
+      id: '2',
+      customer: 'Nimal Perera',
+      location: 'Kandy',
+      capacity: '3kW',
+      budget: '400,000 - 500,000',
+      deadline: '32 hours',
+      requirements: 'Budget-friendly option, standard warranty acceptable',
+    },
+  ];
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Button variant="ghost" onClick={onBack} className="mb-4">
+        Back to Dashboard
+      </Button>
+
+      <div className="mb-6">
+        <h2 className="text-2xl mb-2">Active Bids</h2>
+        <p className="text-muted-foreground">Respond to customer bid requests</p>
+      </div>
+
+      <div className="space-y-6">
+        {bids.map((bid) => (
+          <Card key={bid.id}>
+            <CardHeader>
+              <div className="flex justify-between items-start">
+                <div>
+                  <CardTitle>{bid.customer}</CardTitle>
+                  <CardDescription>{bid.location}</CardDescription>
+                </div>
+                <Badge variant="outline" className="bg-orange-50 text-orange-700">
+                  <Clock className="w-3 h-3 mr-1" />
+                  {bid.deadline} left
+                </Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <span className="text-muted-foreground">Capacity:</span>
+                  <span className="ml-2">{bid.capacity}</span>
+                </div>
+                <div>
+                  <span className="text-muted-foreground">Budget:</span>
+                  <span className="ml-2">Rs {bid.budget}</span>
+                </div>
+              </div>
+              <div>
+                <span className="text-sm text-muted-foreground">Requirements:</span>
+                <p className="text-sm mt-1">{bid.requirements}</p>
+              </div>
+
+              <div className="border-t pt-4">
+                <Label className="mb-2 block">Submit Your Bid</Label>
+                <div className="grid grid-cols-2 gap-4 mb-4">
+                  <Input placeholder="Your offer (Rs)" />
+                  <Input placeholder="Timeline (e.g., 2 weeks)" />
+                </div>
+                <Input placeholder="Message to customer" className="mb-4" />
+                <Button className="w-full">Submit Bid</Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+notificationCenter.tsx
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { Button } from './ui/button';
+import { ArrowLeft, Bell, CheckCircle2, AlertCircle, Info, Clock } from 'lucide-react';
+import { Badge } from './ui/badge';
+
+interface NotificationCenterProps {
+  onBack: () => void;
+}
+
+export function NotificationCenter({ onBack }: NotificationCenterProps) {
+  const notifications = [
+    {
+      id: '1',
+      type: 'success',
+      title: 'Application Approved',
+      message: 'Your solar installation application has been approved by CEB.',
+      time: '2 hours ago',
+      read: false,
+    },
+    {
+      id: '2',
+      type: 'info',
+      title: 'Site Visit Scheduled',
+      message: 'Your site visit is scheduled for Dec 15, 2025 at 10:00 AM.',
+      time: '1 day ago',
+      read: false,
+    },
+    {
+      id: '3',
+      type: 'warning',
+      title: 'Payment Reminder',
+      message: 'Authority fee payment of Rs 25,000 is due by Dec 20, 2025.',
+      time: '2 days ago',
+      read: false,
+    },
+    {
+      id: '4',
+      type: 'success',
+      title: 'New Bid Received',
+      message: 'Green Energy Lanka submitted a bid for Rs 655,000.',
+      time: '3 days ago',
+      read: true,
+    },
+    {
+      id: '5',
+      type: 'info',
+      title: 'Document Verified',
+      message: 'All your submitted documents have been verified successfully.',
+      time: '5 days ago',
+      read: true,
+    },
+  ];
+
+  const getIcon = (type: string) => {
+    switch (type) {
+      case 'success':
+        return <CheckCircle2 className="w-5 h-5 text-green-600" />;
+      case 'warning':
+        return <AlertCircle className="w-5 h-5 text-orange-600" />;
+      case 'info':
+        return <Info className="w-5 h-5 text-blue-600" />;
+      default:
+        return <Bell className="w-5 h-5" />;
+    }
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Button variant="ghost" onClick={onBack} className="mb-4">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back
+      </Button>
+
+      <Card>
+        <CardHeader>
+          <div className="flex justify-between items-center">
+            <CardTitle>Notifications</CardTitle>
+            <Button variant="ghost" size="sm">
+              Mark all as read
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {notifications.map((notification) => (
+              <div
+                key={notification.id}
+                className={`p-4 rounded-lg border ${
+                  notification.read ? 'bg-white' : 'bg-blue-50 border-blue-200'
+                }`}
+              >
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 mt-1">{getIcon(notification.type)}</div>
+                  <div className="flex-1">
+                    <div className="flex justify-between items-start mb-1">
+                      <h4 className={!notification.read ? '' : 'text-muted-foreground'}>
+                        {notification.title}
+                      </h4>
+                      {!notification.read && (
+                        <Badge variant="default" className="ml-2">New</Badge>
+                      )}
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-2">{notification.message}</p>
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <Clock className="w-3 h-3" />
+                      <span>{notification.time}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+officer dasboard.tsx
+import { useState } from 'react';
+import { User } from '../App';
+import { Header } from './Header';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Button } from './ui/button';
+import { FileText, Calendar, CheckCircle2, XCircle, Clock, Users, Building } from 'lucide-react';
+import { Badge } from './ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
+import { Textarea } from './ui/textarea';
+import { Alert, AlertDescription } from './ui/alert';
+
+interface OfficerDashboardProps {
+  user: User;
+  onLogout: () => void;
+}
+
+export function OfficerDashboard({ user, onLogout }: OfficerDashboardProps) {
+  const [view, setView] = useState<'home' | 'applications' | 'inspections' | 'installers'>('home');
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <Header user={user} onLogout={onLogout} />
+      
+      {view === 'home' && <OfficerHome onNavigate={setView} />}
+      {view === 'applications' && <ReviewApplications onBack={() => setView('home')} />}
+      {view === 'inspections' && <ScheduleInspections onBack={() => setView('home')} />}
+      {view === 'installers' && <VerifyInstallers onBack={() => setView('home')} />}
+    </div>
+  );
+}
+
+function OfficerHome({ onNavigate }: { onNavigate: (view: string) => void }) {
+  const stats = {
+    pendingApplications: 12,
+    scheduledInspections: 8,
+    approvedThisMonth: 24,
+    pendingVerifications: 3,
+  };
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="mb-8">
+        <h2 className="text-2xl mb-2">CEB Officer Dashboard</h2>
+        <p className="text-muted-foreground">Manage solar installation applications and inspections</p>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm text-muted-foreground">Pending Applications</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl text-orange-600">{stats.pendingApplications}</div>
+            <p className="text-sm text-muted-foreground mt-1">Awaiting review</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm text-muted-foreground">Scheduled Inspections</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl text-blue-600">{stats.scheduledInspections}</div>
+            <p className="text-sm text-muted-foreground mt-1">This week</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm text-muted-foreground">Approved</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl text-green-600">{stats.approvedThisMonth}</div>
+            <p className="text-sm text-muted-foreground mt-1">This month</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm text-muted-foreground">Installer Verifications</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl">{stats.pendingVerifications}</div>
+            <p className="text-sm text-muted-foreground mt-1">Pending</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Quick Actions */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <Card className="cursor-pointer hover:shadow-lg transition-shadow" onClick={() => onNavigate('applications')}>
+          <CardHeader>
+            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+              <FileText className="w-6 h-6 text-blue-600" />
+            </div>
+            <CardTitle>Review Applications</CardTitle>
+            <CardDescription>Process customer applications</CardDescription>
+          </CardHeader>
+        </Card>
+
+        <Card className="cursor-pointer hover:shadow-lg transition-shadow" onClick={() => onNavigate('inspections')}>
+          <CardHeader>
+            <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+              <Calendar className="w-6 h-6 text-green-600" />
+            </div>
+            <CardTitle>Schedule Inspections</CardTitle>
+            <CardDescription>Manage site visits</CardDescription>
+          </CardHeader>
+        </Card>
+
+        <Card className="cursor-pointer hover:shadow-lg transition-shadow" onClick={() => onNavigate('installers')}>
+          <CardHeader>
+            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+              <Building className="w-6 h-6 text-purple-600" />
+            </div>
+            <CardTitle>Verify Installers</CardTitle>
+            <CardDescription>Approve installer organizations</CardDescription>
+          </CardHeader>
+        </Card>
+
+        <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+              <Users className="w-6 h-6 text-orange-600" />
+            </div>
+            <CardTitle>Reports</CardTitle>
+            <CardDescription>Generate system reports</CardDescription>
+          </CardHeader>
+        </Card>
+      </div>
+
+      {/* Today's Schedule */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Today's Schedule</CardTitle>
+          <CardDescription>Site inspections scheduled for today</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {[
+              { time: '10:00 AM', customer: 'John Perera', location: 'Colombo 05', type: 'Initial Inspection' },
+              { time: '02:00 PM', customer: 'Sarah Silva', location: 'Kandy', type: 'Final Inspection' },
+              { time: '04:30 PM', customer: 'Kumar Fernando', location: 'Galle', type: 'Initial Inspection' },
+            ].map((appointment, index) => (
+              <div key={index} className="flex justify-between items-center p-4 border rounded-lg">
+                <div className="flex gap-4">
+                  <div className="text-center">
+                    <div className="text-sm text-muted-foreground">Time</div>
+                    <div>{appointment.time}</div>
+                  </div>
+                  <div className="border-l pl-4">
+                    <h4 className="mb-1">{appointment.customer}</h4>
+                    <p className="text-sm text-muted-foreground">{appointment.location} • {appointment.type}</p>
+                  </div>
+                </div>
+                <Button variant="outline" size="sm">View Details</Button>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+function ReviewApplications({ onBack }: { onBack: () => void }) {
+  const [selectedApp, setSelectedApp] = useState<string | null>(null);
+
+  const applications = [
+    {
+      id: 'APP-001',
+      customer: 'John Perera',
+      submittedDate: 'Nov 28, 2025',
+      capacity: '5kW',
+      status: 'pending',
+      location: 'Colombo 05',
+    },
+    {
+      id: 'APP-002',
+      customer: 'Sarah Silva',
+      submittedDate: 'Nov 27, 2025',
+      capacity: '3kW',
+      status: 'pending',
+      location: 'Kandy',
+    },
+  ];
+
+  if (selectedApp) {
+    return <ApplicationReview appId={selectedApp} onBack={() => setSelectedApp(null)} />;
+  }
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Button variant="ghost" onClick={onBack} className="mb-4">
+        Back to Dashboard
+      </Button>
+
+      <div className="mb-6">
+        <h2 className="text-2xl mb-2">Review Applications</h2>
+        <p className="text-muted-foreground">Review and process customer applications</p>
+      </div>
+
+      <Tabs defaultValue="pending">
+        <TabsList className="mb-6">
+          <TabsTrigger value="pending">Pending Review ({applications.length})</TabsTrigger>
+          <TabsTrigger value="approved">Approved</TabsTrigger>
+          <TabsTrigger value="rejected">Rejected</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="pending" className="space-y-4">
+          {applications.map((app) => (
+            <Card key={app.id}>
+              <CardContent className="pt-6">
+                <div className="flex justify-between items-center">
+                  <div>
+                    <h4 className="mb-1">{app.customer}</h4>
+                    <p className="text-sm text-muted-foreground">
+                      {app.id} • {app.location} • {app.capacity} • Submitted: {app.submittedDate}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge variant="outline">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Pending
+                    </Badge>
+                    <Button onClick={() => setSelectedApp(app.id)}>Review</Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </TabsContent>
+
+        <TabsContent value="approved">
+          <Card>
+            <CardContent className="pt-6 text-center text-muted-foreground">
+              No approved applications to show
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="rejected">
+          <Card>
+            <CardContent className="pt-6 text-center text-muted-foreground">
+              No rejected applications to show
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
+
+function ApplicationReview({ appId, onBack }: { appId: string; onBack: () => void }) {
+  const [decision, setDecision] = useState<'approve' | 'reject' | null>(null);
+
+  const handleDecision = (type: 'approve' | 'reject') => {
+    setDecision(type);
+  };
+
+  if (decision) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <Card>
+          <CardContent className="pt-6 text-center py-12">
+            <div className={`w-16 h-16 ${decision === 'approve' ? 'bg-green-100' : 'bg-red-100'} rounded-full flex items-center justify-center mx-auto mb-4`}>
+              {decision === 'approve' ? (
+                <CheckCircle2 className="w-8 h-8 text-green-600" />
+              ) : (
+                <XCircle className="w-8 h-8 text-red-600" />
+              )}
+            </div>
+            <h3 className="text-2xl mb-2">
+              Application {decision === 'approve' ? 'Approved' : 'Rejected'}
+            </h3>
+            <p className="text-muted-foreground mb-6">
+              The customer has been notified via SMS and email.
+            </p>
+            <Button onClick={onBack}>Back to Applications</Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Button variant="ghost" onClick={onBack} className="mb-4">
+        Back to Applications
+      </Button>
+
+      <div className="space-y-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Application Details - {appId}</CardTitle>
+            <CardDescription>John Perera • Colombo 05</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label>NIC Number</Label>
+                <p>199012345678</p>
+              </div>
+              <div>
+                <Label>Phone</Label>
+                <p>+94 71 234 5678</p>
+              </div>
+              <div>
+                <Label>Desired Capacity</Label>
+                <p>5 kW</p>
+              </div>
+              <div>
+                <Label>Property Type</Label>
+                <p>Residential House</p>
+              </div>
+              <div>
+                <Label>Roof Type</Label>
+                <p>Tile Roof</p>
+              </div>
+              <div>
+                <Label>Monthly Consumption</Label>
+                <p>450 kWh</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Uploaded Documents</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            <Button variant="outline" className="w-full justify-start">
+              <FileText className="w-4 h-4 mr-2" />
+              NIC_Front_Back.pdf
+            </Button>
+            <Button variant="outline" className="w-full justify-start">
+              <FileText className="w-4 h-4 mr-2" />
+              Bank_Details.pdf
+            </Button>
+            <Button variant="outline" className="w-full justify-start">
+              <FileText className="w-4 h-4 mr-2" />
+              Electricity_Bill.pdf
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Review Decision</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label>Officer Notes</Label>
+              <Textarea placeholder="Add any notes about this application..." rows={4} />
+            </div>
+
+            <Alert>
+              <AlertDescription>
+                After approval, you'll need to schedule a site visit. The customer will be notified immediately.
+              </AlertDescription>
+            </Alert>
+
+            <div className="flex gap-4">
+              <Button onClick={() => handleDecision('approve')} className="flex-1 bg-green-600 hover:bg-green-700">
+                <CheckCircle2 className="w-4 h-4 mr-2" />
+                Approve & Schedule Visit
+              </Button>
+              <Button onClick={() => handleDecision('reject')} variant="destructive" className="flex-1">
+                <XCircle className="w-4 h-4 mr-2" />
+                Reject Application
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+function ScheduleInspections({ onBack }: { onBack: () => void }) {
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Button variant="ghost" onClick={onBack} className="mb-4">
+        Back to Dashboard
+      </Button>
+
+      <div className="mb-6">
+        <h2 className="text-2xl mb-2">Schedule Inspections</h2>
+        <p className="text-muted-foreground">Manage site visit schedules</p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Pending Scheduling</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {[
+              { id: 'APP-001', customer: 'John Perera', location: 'Colombo 05' },
+              { id: 'APP-003', customer: 'Kumar Silva', location: 'Kandy' },
+            ].map((item) => (
+              <div key={item.id} className="p-4 border rounded-lg">
+                <h4 className="mb-1">{item.customer}</h4>
+                <p className="text-sm text-muted-foreground mb-3">{item.id} • {item.location}</p>
+                <div className="grid grid-cols-2 gap-2 mb-2">
+                  <Input type="date" />
+                  <Input type="time" />
+                </div>
+                <Button size="sm" className="w-full">Schedule Visit</Button>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Upcoming Inspections</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {[
+              { date: 'Dec 15, 2025', time: '10:00 AM', customer: 'Sarah Fernando', location: 'Galle' },
+              { date: 'Dec 16, 2025', time: '02:00 PM', customer: 'Nimal Perera', location: 'Colombo' },
+            ].map((inspection, index) => (
+              <div key={index} className="p-4 border rounded-lg">
+                <div className="flex justify-between items-start mb-2">
+                  <div>
+                    <h4 className="mb-1">{inspection.customer}</h4>
+                    <p className="text-sm text-muted-foreground">{inspection.location}</p>
+                  </div>
+                  <Badge variant="outline" className="bg-blue-50">Scheduled</Badge>
+                </div>
+                <p className="text-sm mb-2">
+                  <Calendar className="w-4 h-4 inline mr-1" />
+                  {inspection.date} at {inspection.time}
+                </p>
+                <Button variant="outline" size="sm" className="w-full">Reschedule</Button>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+function VerifyInstallers({ onBack }: { onBack: () => void }) {
+  const [verified, setVerified] = useState<string | null>(null);
+
+  const installers = [
+    { id: '1', name: 'EcoSolar Systems', owner: 'Ravi Kumar', license: 'SOL-2024-123', status: 'pending' },
+    { id: '2', name: 'Bright Energy Lanka', owner: 'Sunil Perera', license: 'SOL-2024-124', status: 'pending' },
+  ];
+
+  if (verified) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <Card>
+          <CardContent className="pt-6 text-center py-12">
+            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <CheckCircle2 className="w-8 h-8 text-green-600" />
+            </div>
+            <h3 className="text-2xl mb-2">Installer Verified</h3>
+            <p className="text-muted-foreground mb-6">
+              The organization has been verified and can now display packages to customers.
+            </p>
+            <Button onClick={() => setVerified(null)}>Back to Verifications</Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Button variant="ghost" onClick={onBack} className="mb-4">
+        Back to Dashboard
+      </Button>
+
+      <div className="mb-6">
+        <h2 className="text-2xl mb-2">Verify Installer Organizations</h2>
+        <p className="text-muted-foreground">Review and approve solar installer registrations</p>
+      </div>
+
+      <div className="space-y-4">
+        {installers.map((installer) => (
+          <Card key={installer.id}>
+            <CardHeader>
+              <div className="flex justify-between items-start">
+                <div>
+                  <CardTitle>{installer.name}</CardTitle>
+                  <CardDescription>Owner: {installer.owner}</CardDescription>
+                </div>
+                <Badge variant="outline">
+                  <Clock className="w-3 h-3 mr-1" />
+                  Pending Verification
+                </Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label>License Number</Label>
+                  <p>{installer.license}</p>
+                </div>
+                <div>
+                  <Label>Registration Date</Label>
+                  <p>Nov 25, 2025</p>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label>Documents</Label>
+                <div className="flex gap-2">
+                  <Button variant="outline" size="sm">
+                    <FileText className="w-4 h-4 mr-2" />
+                    Business Registration
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    <FileText className="w-4 h-4 mr-2" />
+                    Technical License
+                  </Button>
+                </div>
+              </div>
+
+              <div className="flex gap-4 pt-4">
+                <Button onClick={() => setVerified(installer.id)} className="flex-1 bg-green-600 hover:bg-green-700">
+                  <CheckCircle2 className="w-4 h-4 mr-2" />
+                  Verify Organization
+                </Button>
+                <Button variant="destructive" className="flex-1">
+                  <XCircle className="w-4 h-4 mr-2" />
+                  Reject
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+app.tsx
+import { useState } from 'react';
+import { AuthPage } from './components/AuthPage';
+import { CustomerDashboard } from './components/CustomerDashboard';
+import { InstallerDashboard } from './components/InstallerDashboard';
+import { OfficerDashboard } from './components/OfficerDashboard';
+
+export type UserRole = 'customer' | 'installer' | 'officer' | null;
+
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+  role: UserRole;
+}
+
+function App() {
+  const [user, setUser] = useState<User | null>(null);
+
+  const handleLogin = (userData: User) => {
+    setUser(userData);
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+  };
+
+  if (!user) {
+    return <AuthPage onLogin={handleLogin} />;
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {user.role === 'customer' && (
+        <CustomerDashboard user={user} onLogout={handleLogout} />
+      )}
+      {user.role === 'installer' && (
+        <InstallerDashboard user={user} onLogout={handleLogout} />
+      )}
+      {user.role === 'officer' && (
+        <OfficerDashboard user={user} onLogout={handleLogout} />
+      )}
+    </div>
+  );
+}
+
+export default App;
+main.tsx
+
+  import { createRoot } from "react-dom/client";
+  import App from "./App.tsx";
+  import "./index.css";
+
+  createRoot(document.getElementById("root")!).render(<App />);
+   what else you need?
+
+
+

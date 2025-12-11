@@ -1,0 +1,27 @@
+.env
+# Node / general
+node_modules/
+dist/
+build/
+.env
+.vscode/
+*.zip
+*.log
+.DS_Store
+
+# OS
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# pnpm / package manager
+.pnpm-store/
+
+# Visual Studio
+*.user
+*.suo
+bin/
+obj/
